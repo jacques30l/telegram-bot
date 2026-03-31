@@ -127,7 +127,13 @@ async def addpoints(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 # --- MAIN ---
 def main():
-    app = ApplicationBuilder().token(TOKEN).build()
+    app = (
+    ApplicationBuilder()
+    .token(TOKEN)
+    .connect_timeout(60)
+    .read_timeout(60)
+    .build()
+)
 
     app.add_handler(CommandHandler("start", start))
     app.add_handler(CommandHandler("balance", balance))
@@ -138,7 +144,7 @@ def main():
     app.add_handler(CommandHandler("addpoints", addpoints))
 
     print("🔥 Bot running on server...")
-    app.run_polling()
+    app.run_polling(drop_pending_updates=True)
 
 if __name__ == "__main__":
     main()

@@ -5,7 +5,7 @@ import os
 
 # --- ENV VARIABLES ---
 TOKEN = "8765536555:AAGsRahC0NkuPraBd774RKXDnyKzD_a-clk"
-ADMIN_ID = 7690529024
+7690529024
 
 # --- DATABASE ---
 conn = sqlite3.connect("bot.db", check_same_thread=False)
